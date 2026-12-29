@@ -1,0 +1,16 @@
+websockets==15.0.1
+aiokafka==0.12.0
+psycopg[binary]==3.2.10
+pytest==8.4.2
+networkx==3.5
+numpy==2.2.6
+scipy==1.15.3
+pandas==2.3.3
+onnxruntime==1.23.2
+tokenizers==0.22.1
+scikit-learn==1.7.2
+mlflow==3.19.0
+skops==0.16.0
+fastapi==0.168.5
+uvicorn==0.58.0
+httpx==0.29.0

@@ -1,0 +1,8 @@
+
+> current-web@1.0.0 test
+> node verify.mjs
+
+Dashboard [ 23789, 10745, 396.5, 735861 ] rendered nodes 86 edges 83
+Dynamic update 738725
+Graph, pause/resume, pipeline status and all filters verified
+Mobile layout and disconnected state verified []

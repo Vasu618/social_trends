@@ -1,0 +1,8 @@
+DistilBERT inference 5 positive, 11 negative, repeated labels matching 16
+.1m ready 23973 events 10966 accounts {'negative': 200, 'positive': 163} terms 16 comparison ready
+5m ready 223233 events 32415 accounts {'negative': 1136, 'positive': 789} terms 16 comparison insufficient history
+1h insufficient history 249462 events 37408 accounts {'negative': 1398, 'positive': 965} terms 16 comparison insufficient history
+Activity baseline {'status': 'normal', 'z': -0.5, 'median': 1990.0, 'count': 1967, 'at': datetime.datetime(2026, 12, 26, 16, 36, 10, tzinfo=datetime.timezone.utc)}
+Updated counts 23990 23942
+.
+2 passed in 5.59s

@@ -1,0 +1,10 @@
+Observed 2026-12-26 17:03:04.049506+00:00
+Health degraded {'jetstream': True, 'kafka': True, 'postgres': True, 'processor': True, 'analytics': True, 'model': False}
+Latest window 2026-12-26T17:02:06.072933+00:00 2026-12-26T17:03:06.072933+00:00 23864 retained 91901 author count 10997 by type {'repost': 2541, 'post': 1601, 'follow': 1757, 'like': 16711, 'reply': 1254}
+Sentiment {'negative': 234, 'positive': 150}
+Model None
+Activity (30, datetime.datetime(2026, 12, 26, 17, 0, 20, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 12, 26, 17, 2, 45, tzinfo=datetime.timezone.utc))
+analytics 2026-12-26 17:03:03.717698+00:00 {'texts': 48, 'scores': 8, 'through': 91767}
+model 2026-12-26 17:03:00.986142+00:00 {'have': 29, 'need': 120, 'status': 'insufficient history'}
+processor 2026-12-26 17:03:04.252326+00:00 {'inserted': 66, 'rejected': 0}
+PostgreSQL and API window totals match

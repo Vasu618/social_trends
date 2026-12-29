@@ -1,0 +1,27 @@
+.{"at":"2026-12-26T17:05:31.024208+00:00","action":"rejected","count":1}
+.Replay verified 250 events, new rows on first pass 0
+follow create 10196 2026-12-26 17:00:22.943166+00:00 2026-12-26 17:05:33.044408+00:00
+follow delete 1397 2026-12-26 17:00:22.943252+00:00 2026-12-26 17:05:33.044326+00:00
+like create 121802 2026-12-26 17:00:22.943097+00:00 2026-12-26 17:05:33.044489+00:00
+like delete 1045 2026-12-26 17:00:22.943262+00:00 2026-12-26 17:05:33.044427+00:00
+post create 41492 2026-12-26 17:00:22.943201+00:00 2026-12-26 17:05:33.044477+00:00
+post delete 767 2026-12-26 17:00:23.544579+00:00 2026-12-26 17:05:32.740349+00:00
+post update 79 2026-12-26 17:00:25.143161+00:00 2026-12-26 17:05:22.847379+00:00
+reply create 41187 2026-12-26 17:00:22.943206+00:00 2026-12-26 17:05:33.044390+00:00
+reply update 54 2026-12-26 17:00:28.043487+00:00 2026-12-26 17:05:28.043626+00:00
+repost create 13580 2026-12-26 17:00:22.943067+00:00 2026-12-26 17:05:33.044466+00:00
+repost delete 484 2026-12-26 17:00:23.465278+00:00 2026-12-26 17:05:31.245922+00:00
+Trace jetstream.us-east.bsky.network 30052968526 bsky.commits.v1 1 77778 2026-12-26 17:05:33.044489+00:00
+.DistilBERT inference 7 positive, 9 negative, repeated labels matching 15
+.1m ready 96205 events 10893 accounts {'negative': 214, 'positive': 154} terms 16 comparison ready
+5m ready 227646 events 33488 accounts {'negative': 1435, 'positive': 993} terms 16 comparison insufficient history
+1h insufficient history 233733 events 34883 accounts {'negative': 1505, 'positive': 1028} terms 16 comparison insufficient history
+Activity baseline {'status': 'normal', 'z': -0.482, 'median': 2032.0, 'count': 1992, 'at': datetime.datetime(2026, 12, 26, 17, 5, 20, tzinfo=datetime.timezone.utc)}
+Updated counts 96240 96171
+.Added 907 removed 907
+{'nodes': 9914, 'edges': 6865, 'observations': 8000, 'capped': True, 'limit': 8000, 'communities': 3155}
+Top PageRank 0.00333753882426282 fixed input reproducible
+.Jetstream sequence 30052974289 Kafka 0 79125 PostgreSQL and API count 96203
+.Version, deletion, feature and activity consistency checks passed
+.
+8 passed in 15.70s

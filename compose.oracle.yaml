@@ -1,0 +1,19 @@
+# For an existing eligible OCI host with an existing certificate and API hostname.
+# Do not expose Kafka, PostgreSQL, or MLflow. Use the named services in docs/deployment.md.
+services:
+  api:
+    ports: !override
+      - "443:8000"
+    environment:
+      WEB_ORIGINS: ${WEB_ORIGINS:?set the exact HTTPS origin of the frontend}
+    volumes:
+      - type: bind
+        source: ${TLS_DIR:?path to the existing certificate directory}
+        target: /run/tls
+        read_only: true
+        bind:
+          create_host_path: false
+    command: [uvicorn, pulse.api:app, --host, 0.0.0.0, --port, "8000", --no-access-log,
+      --ssl-certfile, /run/tls/fullchain.pem, --ssl-keyfile, /run/tls/privkey.pem]
+    healthcheck:
+      test: [CMD, python, -c, "import socket; socket.create_connection(('127.0.0.1',8000), timeout=3).close()"]

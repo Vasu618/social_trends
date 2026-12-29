@@ -1,0 +1,10 @@
+{"at":"2026-12-26T16:49:06.130804+00:00","action":"connected","host":"jetstream.us-east.bsky.network","resume":null,"protocol":"xrpc.v1.json"}
+{"at":"2026-12-26T16:49:23.064499+00:00","action":"controlled_kafka","source":"live Jetstream","target_eps":500,"batch_size":100,"messages":3000,"seconds":5.823170624906197,"eps":515.1832555221281}
+{"at":"2026-12-26T16:49:43.169323+00:00","action":"live_storage","start":"2026-12-26 16:49:23.124043+00:00","end":"2026-12-26 16:49:43.124043+00:00","received_to_insert_p50_p95_p99_ms":[113.87299999999999,260.47724999999997,266.90425],"rows":1768,"eps":88.4,"database_bytes":816395967}
+{"at":"2026-12-26T16:49:44.296095+00:00","action":"snapshot","service":"kafka","usage":"1.90% 482.4MiB / 7.75GiB"}
+{"at":"2026-12-26T16:49:46.304265+00:00","action":"snapshot","service":"postgres","usage":"45.45% 484.9MiB / 7.75GiB"}
+{"at":"2026-12-26T16:49:46.346162+00:00","action":"snapshot","service":"pulse.stream","cpu_pct":5.2,"rss_kib":28656}
+{"at":"2026-12-26T16:49:46.346223+00:00","action":"snapshot","service":"pulse.processor","cpu_pct":1.7,"rss_kib":38144}
+{"at":"2026-12-26T16:49:46.346250+00:00","action":"snapshot","service":"pulse.analytics","cpu_pct":190.9,"rss_kib":172672}
+{"at":"2026-12-26T16:49:46.346301+00:00","action":"snapshot","service":"pulse.training","cpu_pct":0.0,"rss_kib":53184}
+{"at":"2026-12-26T16:49:46.346314+00:00","action":"snapshot","service":"uvicorn","cpu_pct":0.6,"rss_kib":71792}

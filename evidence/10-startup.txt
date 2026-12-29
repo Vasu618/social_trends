@@ -1,0 +1,10 @@
+analytics current-engine:local Up About a minute
+api current-engine:local Up About a minute (healthy)
+collector current-stream:local Up About a minute
+frontend current-web:local Up About a minute (healthy)
+kafka apache/kafka:4.1.1 Up 4 minutes (healthy)
+migrate current-engine:local Exited (0) About a minute ago
+mlflow current-engine:local Up About a minute (healthy)
+postgres postgres:18 Up 4 minutes (healthy)
+processor current-stream:local Up About a minute
+training current-engine:local Up About a minute

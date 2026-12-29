@@ -1,0 +1,6 @@
+{"at":"2026-12-24T20:06:24.154522+00:00","action":"connected","host":"jetstream.us-east.bsky.network","resume":null,"protocol":"xrpc.v1.json"}
+{"at":"2026-12-24T20:06:26.368179+00:00","action":"drained","produced":515,"consumed":515,"distinct":515}
+{"at":"2026-12-24T20:06:26.377018+00:00","action":"consumer_offline","topic":"bsky.check.1798142782863003000"}
+{"at":"2026-12-24T20:06:27.436668+00:00","action":"restart","accumulated":847}
+{"at":"2026-12-24T20:06:27.492598+00:00","action":"drained","produced":1362,"consumed":1362,"distinct":1352}
+{"at":"2026-12-24T20:06:27.502085+00:00","action":"verified","repeated":10,"partitions":3}

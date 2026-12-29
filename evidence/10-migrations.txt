@@ -1,0 +1,4 @@
+applied 001_ingestion.sql
+applied 002_features.sql
+applied 003_scores.sql
+applied 004_language_index.sql

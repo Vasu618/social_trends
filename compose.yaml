@@ -1,0 +1,157 @@
+name: current
+x-engine: &engine
+  image: current-engine:local
+  pull_policy: never
+  restart: unless-stopped
+  init: true
+x-database: &database
+  PGHOST: postgres
+  PGPORT: "5432"
+  POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+  KAFKA_BOOTSTRAP: kafka:9092
+services:
+  kafka:
+    image: apache/kafka:4.1.1
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:19192:19192"
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_LISTENERS: INTERNAL://:9092,CONTROLLER://:9093,HOST://:19192
+      KAFKA_ADVERTISED_LISTENERS: INTERNAL://kafka:9092,HOST://127.0.0.1:19192
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,INTERNAL:PLAINTEXT,HOST:PLAINTEXT
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_INTER_BROKER_LISTENER_NAME: INTERNAL
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+      KAFKA_LOG_RETENTION_HOURS: 2
+      KAFKA_LOG_SEGMENT_MS: 300000
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_HEAP_OPTS: "-Xms256m -Xmx512m"
+    volumes:
+      - kafkadata:/var/lib/kafka/data
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:9092 --list >/dev/null"]
+      interval: 30s
+      start_interval: 4s
+      timeout: 12s
+      retries: 6
+      start_period: 25s
+  postgres:
+    image: postgres:18
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:15439:5432"
+    environment:
+      POSTGRES_DB: trends
+      POSTGRES_USER: trends
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U trends -d trends"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+  migrate:
+    image: current-engine:local
+    build: .
+    pull_policy: build
+    command: [python, -m, pulse.db]
+    environment: *database
+    depends_on:
+      postgres: {condition: service_healthy}
+  collector:
+    <<: *engine
+    image: current-stream:local
+    build:
+      context: .
+      dockerfile: Dockerfile.stream
+    pull_policy: build
+    command: [python, -m, pulse.stream]
+    environment:
+      KAFKA_BOOTSTRAP: kafka:9092
+      JETSTREAM_REGION: ${JETSTREAM_REGION:-east}
+    volumes:
+      - checkpoints:/var/lib/current
+    depends_on:
+      kafka: {condition: service_healthy}
+  processor:
+    <<: *engine
+    image: current-stream:local
+    command: [python, -m, pulse.processor]
+    environment:
+      <<: *database
+      RETENTION_HOURS: ${RETENTION_HOURS:-2}
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      kafka: {condition: service_healthy}
+  analytics:
+    <<: *engine
+    command: [python, -m, pulse.analytics]
+    environment: *database
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+  mlflow:
+    <<: *engine
+    command: [mlflow, server, --backend-store-uri, sqlite:////var/lib/mlflow/tracking.db,
+      --artifacts-destination, /var/lib/mlflow/artifacts, --host, 0.0.0.0, --port, "5000",
+      --workers, "1", --allowed-hosts, "mlflow:5000,127.0.0.1:5000,127.0.0.1:15001,localhost:15001"]
+    ports:
+      - "127.0.0.1:15001:5000"
+    volumes:
+      - experiments:/var/lib/mlflow
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request as u; u.urlopen('http://127.0.0.1:5000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+  training:
+    <<: *engine
+    command: [python, -m, pulse.training]
+    environment:
+      <<: *database
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      RETRAIN_SECONDS: ${RETRAIN_SECONDS:-3600}
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      mlflow: {condition: service_healthy}
+  api:
+    <<: *engine
+    command: [uvicorn, pulse.api:app, --host, 0.0.0.0, --port, "8000", --no-access-log]
+    environment:
+      <<: *database
+      GRAPH_LIMIT: ${GRAPH_LIMIT:-8000}
+      WEB_ORIGINS: ${WEB_ORIGINS:-http://127.0.0.1:5173,http://localhost:5173}
+    ports:
+      - "127.0.0.1:18081:8000"
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/api/health')"]
+      interval: 10s
+      timeout: 6s
+      retries: 12
+  frontend:
+    image: current-web:local
+    build: ./web
+    pull_policy: build
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5173:5173"
+    depends_on:
+      api: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:5173/').then(r=>process.exit(r.ok?0:1))"]
+      interval: 10s
+      retries: 8
+volumes:
+  checkpoints:
+  experiments:
+  pgdata:
+  kafkadata:

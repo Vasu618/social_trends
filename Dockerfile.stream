@@ -1,0 +1,12 @@
+FROM python:3.11-slim-bookworm
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_DISABLE_PIP_VERSION_CHECK=1 STATE_DIR=/var/lib/current
+WORKDIR /app
+COPY requirements.txt .
+RUN --mount=type=cache,target=/root/.cache/pip-stream \
+    grep -E '^(websockets|aiokafka|psycopg)' requirements.txt > /tmp/stream.txt && \
+    pip install --retries 4 --timeout 90 -r /tmp/stream.txt && \
+    useradd -m runner && mkdir -p /var/lib/current && chown runner /var/lib/current
+COPY pulse/ pulse/
+COPY migrations/ migrations/
+USER runner
+CMD ["python","-m","pulse.stream"]
