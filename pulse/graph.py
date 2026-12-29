@@ -4,6 +4,8 @@ import os
 
 import networkx as nx
 
+from pulse.louvain import partition
+
 LIMIT = int(os.getenv("GRAPH_LIMIT", "8000"))
 
 
@@ -68,7 +70,7 @@ class ObservedGraph:
         if not g:
             return stats
         communities = sorted(
-            nx.community.louvain_communities(g, seed=42, weight="weight"),
+            partition(g, seed=42),
             key=lambda c: (-len(c), min(c)),
         )
         membership = {v: i for i, c in enumerate(communities) for v in c}

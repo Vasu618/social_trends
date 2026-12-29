@@ -1,0 +1,12 @@
+{"at":"2026-12-26T17:08:09.551452+00:00","action":"connected","host":"jetstream.us-east.bsky.network","resume":null,"protocol":"xrpc.v1.json"}
+{"at":"2026-12-26T17:08:25.907531+00:00","action":"controlled_kafka","source":"live Jetstream","target_eps":500,"batch_size":100,"messages":3000,"seconds":5.8244511669036,"eps":515.0699892630163}
+{"at":"2026-12-26T17:08:46.054000+00:00","action":"live_storage","start":"2026-12-26 17:08:25.990781+00:00","end":"2026-12-26 17:08:45.990781+00:00","received_to_insert_p50_p95_p99_ms":[134.243,258.55885,266.90473],"rows":8228,"eps":411.4,"database_bytes":345716415}
+{"at":"2026-12-26T17:08:48.256208+00:00","action":"snapshot","service":"current-analytics-1","cpu":"21.41%","memory":"259.8MiB / 7.75GiB"}
+{"at":"2026-12-26T17:08:48.256410+00:00","action":"snapshot","service":"current-api-1","cpu":"1.09%","memory":"152.8MiB / 7.75GiB"}
+{"at":"2026-12-26T17:08:48.256427+00:00","action":"snapshot","service":"current-collector-1","cpu":"4.53%","memory":"26.99MiB / 7.75GiB"}
+{"at":"2026-12-26T17:08:48.256436+00:00","action":"snapshot","service":"current-frontend-1","cpu":"0.00%","memory":"17.36MiB / 7.75GiB"}
+{"at":"2026-12-26T17:08:48.256459+00:00","action":"snapshot","service":"current-kafka-1","cpu":"3.12%","memory":"402.2MiB / 7.75GiB"}
+{"at":"2026-12-26T17:08:48.256471+00:00","action":"snapshot","service":"current-mlflow-1","cpu":"14.87%","memory":"1.986GiB / 7.75GiB"}
+{"at":"2026-12-26T17:08:48.256489+00:00","action":"snapshot","service":"current-postgres-1","cpu":"10.43%","memory":"249.9MiB / 7.75GiB"}
+{"at":"2026-12-26T17:08:48.256500+00:00","action":"snapshot","service":"current-processor-1","cpu":"1.72%","memory":"29.71MiB / 7.75GiB"}
+{"at":"2026-12-26T17:08:48.256517+00:00","action":"snapshot","service":"current-training-1","cpu":"0.00%","memory":"171MiB / 7.75GiB"}

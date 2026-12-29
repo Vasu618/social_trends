@@ -99,6 +99,9 @@ services:
       migrate: {condition: service_completed_successfully}
   mlflow:
     <<: *engine
+    environment:
+      # Scheduling belongs to the trainer. The tracking server needs no job pool.
+      MLFLOW_SERVER_ENABLE_JOB_EXECUTION: "false"
     command: [mlflow, server, --backend-store-uri, sqlite:////var/lib/mlflow/tracking.db,
       --artifacts-destination, /var/lib/mlflow/artifacts, --host, 0.0.0.0, --port, "5000",
       --workers, "1", --allowed-hosts, "mlflow:5000,127.0.0.1:5000,127.0.0.1:15001,localhost:15001"]

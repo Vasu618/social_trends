@@ -9,3 +9,7 @@ MLflow stores the contiguous aggregate input, scored holdout, split boundaries, 
 ## Sentiment
 
 Local inference uses [quantized DistilBERT](https://huggingface.co/Xenova/distilbert-base-uncased-finetuned-sst-2-english) based on [the English SST-2 model](https://huggingface.co/distilbert/distilbert-base-uncased-finetuned-sst-2-english). The pinned files are checksum verified. An event-key hash selects approximately one quarter of English-tagged posts and replies with nonempty cleaned text. The model sees at most 96 tokens. This binary classifier has no neutral class, may misread slang and sarcasm, and has no demonstrated accuracy on this stream. A missing language tag or a different language does not receive an English label.
+
+## Observed evaluations
+
+The [first clean Compose run](../evidence/10-model.jsonl) used 96 training and 24 holdout windows. The forest flagged three and the baseline flagged six holdout intervals. All three forest alerts overlapped baseline alerts. Rank correlation was 0.664. After restarting the trainer with more history, the [second version](../evidence/10-model-v2.jsonl) used 136 training and 34 holdout windows. Neither method flagged a holdout interval, and rank correlation was 0.755. The evaluation periods differ. These checks establish reload, scoring and comparison behavior only. The final model was also [observed scoring subsequent windows](../evidence/10-final-status.txt).

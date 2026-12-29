@@ -1,0 +1,4 @@
+GROUP TOPIC PARTITION CURRENT-OFFSET LOG-END-OFFSET LAG
+postgres-v1 bsky.commits.v1 2 110146 110146 0
+postgres-v1 bsky.commits.v1 0 110589 110589 0
+postgres-v1 bsky.commits.v1 1 110845 110845 0
