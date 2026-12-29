@@ -1,4 +1,4 @@
-# For an existing eligible OCI host with an existing certificate and API hostname.
+# Portable HTTPS override for a Linux host with a certificate and API hostname.
 # Do not expose Kafka, PostgreSQL, or MLflow. Use the named services in docs/deployment.md.
 services:
   api:
