@@ -26,4 +26,6 @@ Use the workspace's existing Git integration, or run `vercel link` from `web/` a
 
 ## Operations
 
+After an extended outage, check `docker compose logs collector` for `coverage_gap`. The collector saves the previous cursor as a dated gap marker on the checkpoint volume when Jetstream rejects it or the first replay batch falls entirely outside the database retention period. A new live window then begins. Treat the intervening period as unobserved. The analytics worker resumes from retained event IDs. Its checkpoint stays put when no new events arrive.
+
 Use `docker compose logs --tail 50 SERVICE` for diagnostics. Monitor Kafka consumer lag, broker retention, processor errors, free storage, API response times and MLflow artifact growth. Run a single collector, processor, analytics worker and trainer. This single-node deployment lacks failover. Stop or reduce retention before storage exhaustion. A cursor outside the Jetstream live lookback records a coverage gap. Do not silently infer observations for that interval. If maintenance exceeds Kafka retention, downstream completeness cannot be guaranteed. Restrict public network access to the dashboard and HTTPS API. Keep monitoring and administrative consoles private.

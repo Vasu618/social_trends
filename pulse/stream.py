@@ -99,7 +99,8 @@ async def run():
                 log("published", topic=TOPIC, total=total, seq=events[-1]["seq"])
                 last = time.monotonic()
 
-        await collect(produce)
+        hours = max(1, int(os.getenv("RETENTION_HOURS", "2")))
+        await collect(produce, retention_hours=hours)
 
 
 if __name__ == "__main__":

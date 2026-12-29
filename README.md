@@ -62,7 +62,7 @@ flowchart LR
     A -->|Polled JSON| R[React and D3]
 ```
 
-* The collector filters AT Protocol commits to posts, likes, reposts and follows. Replies come from the parent reference of a post. It pseudonymizes identifiers before sending to Kafka. An atomic region-specific checkpoint advances only after broker acknowledgement. Replaying the last cursor can redeliver a commit. A cursor rejected as too old is preserved as a gap marker and starts a fresh live window.
+* The collector filters AT Protocol commits to posts, likes, reposts and follows. Replies come from the parent reference of a post. It pseudonymizes identifiers before sending to Kafka. An atomic region-specific checkpoint advances only after broker acknowledgement. Replaying the last cursor can redeliver a commit. When Jetstream rejects an old cursor or the entire first replay batch predates local retention, the collector archives that cursor, logs a coverage gap and starts a new live window. Events between the old cursor and the new window can be missing.
 * The three-partition topic uses the pseudonymous record key for ordering. The processor validates and merges each batch before committing Kafka offsets. Stable event IDs deduplicate across crashes. [SQL migrations](migrations/) define the audit trail, current records, rejected offsets, enrichment, aggregate activity and scores. Updates and deletes replace current state. A delete clears content, and superseded features are removed.
 * The graph service diffs observation IDs, removes expired or superseded versions, and adds new interactions. Each current non-self interaction contributes a directed unit of weight. Canonically sorted inputs and a fixed Louvain seed support repeatable metrics. The dashboard draws a subset of high-ranked accounts and their actual neighbors. PageRank and in-degree centrality use the complete bounded graph.
 * The analytics worker extracts distinct normalized terms per post. At least three observed authors must use a term for it to appear. A deterministic hash selects roughly one quarter of nonempty English-tagged posts and replies for local binary sentiment inference. The separate trainer fits an Isolation Forest and compares it to a robust statistical baseline. MLflow keeps its internal metadata and artifacts on the experiments volume. PostgreSQL remains the source for training data and live scores.
@@ -72,7 +72,7 @@ flowchart LR
 | Variable | Default | Effect |
 | --- | --- | --- |
 | JETSTREAM_REGION | east | East or west live tail. Sequence numbers are regional. |
-| RETENTION_HOURS | 2 | PostgreSQL event, record and rejection retention. Minimum one hour. |
+| RETENTION_HOURS | 2 | PostgreSQL event, record and rejection retention and the collector's replay horizon. Minimum one hour. |
 | GRAPH_LIMIT | 8000 | Most recent qualifying interactions for graph calculations. |
 | RETRAIN_SECONDS | 3600 | Minimum 60 seconds between scheduled fits. |
 | WEB_ORIGINS | Local dashboard origins | Exact comma-separated CORS allowlist. |

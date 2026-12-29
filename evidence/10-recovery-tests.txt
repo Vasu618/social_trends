@@ -1,0 +1,44 @@
+...{"at":"2026-12-27T15:56:58.640169+00:00","action":"rejected","count":1}
+.Replay verified 250 events, new rows on first pass 250
+follow create 1388 2026-12-26 17:19:36.043836+00:00 2026-12-27 15:56:52.243672+00:00
+follow delete 105 2026-12-26 17:19:36.543599+00:00 2026-12-27 15:56:51.843765+00:00
+like create 8480 2026-12-26 17:19:35.961816+00:00 2026-12-27 15:56:52.243875+00:00
+like delete 101 2026-12-26 17:19:36.923330+00:00 2026-12-27 15:56:52.243755+00:00
+post create 585 2026-12-26 17:19:36.144482+00:00 2026-12-27 15:56:52.254427+00:00
+post delete 97 2026-12-26 17:19:36.464367+00:00 2026-12-27 15:56:52.043847+00:00
+post update 7 2026-12-27 15:56:25.444010+00:00 2026-12-27 15:56:43.544698+00:00
+reply create 575 2026-12-26 17:19:36.043881+00:00 2026-12-27 15:56:52.243864+00:00
+reply update 3 2026-12-27 15:56:24.549748+00:00 2026-12-27 15:56:38.443554+00:00
+repost create 1224 2026-12-26 17:19:36.043898+00:00 2026-12-27 15:56:52.243751+00:00
+repost delete 37 2026-12-26 17:19:36.923400+00:00 2026-12-27 15:56:51.664573+00:00
+Trace jetstream.us-east.bsky.network 30053640875 bsky.commits.v1 0 285496 2026-12-26 17:19:37.943510+00:00
+...Live modularity singleton and optimized -6.750000000000013e-06 0.9886603437499973
+.Added 168 removed 168
+{'nodes': 9962, 'edges': 6882, 'observations': 8000, 'capped': True, 'limit': 8000, 'communities': 3168}
+Top PageRank 0.002085694331452428 fixed input reproducible
+.DistilBERT inference 6 positive, 10 negative, repeated labels matching 16
+.1m insufficient history 12714 events 6993 accounts {'negative': 94, 'positive': 62} terms 16 comparison insufficient history
+5m insufficient history 12714 events 6993 accounts {'negative': 94, 'positive': 62} terms 16 comparison insufficient history
+1h insufficient history 12714 events 6993 accounts {'negative': 94, 'positive': 62} terms 16 comparison insufficient history
+Activity baseline {'status': 'normal', 'z': -0.703, 'median': 1998.0, 'count': 1948, 'at': datetime.datetime(2026, 12, 27, 15, 56, 35, tzinfo=datetime.timezone.utc)}
+Updated counts 12714 13108
+.overview {} 200 0.07
+stats {} 200 0.002
+history {} 200 0.002
+anomalies {} 200 0.002
+sentiment {} 200 0.001
+topics {} 200 0.001
+stats {'topic': 'time'} 200 0.02
+stats {'language': 'en', 'window': '5m'} 200 0.026
+stats {'window': '1h'} 200 0.035
+graph {} 200 1.576
+influence {} 200 0.002
+graph {'language': 'en'} 200 0.059
+graph {'topic': 'time'} 200 0.02
+health {} 200 0.009
+overview {} 200 0.062
+retained 13108 to 13988
+.Jetstream sequence 30099159400 Kafka 0 314074 PostgreSQL and API count 14708
+.Version, deletion, feature and activity consistency checks passed
+.
+14 passed in 19.99s

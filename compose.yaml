@@ -77,6 +77,7 @@ services:
     environment:
       KAFKA_BOOTSTRAP: kafka:9092
       JETSTREAM_REGION: ${JETSTREAM_REGION:-east}
+      RETENTION_HOURS: ${RETENTION_HOURS:-2}
     volumes:
       - checkpoints:/var/lib/current
     depends_on:

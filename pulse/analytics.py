@@ -43,10 +43,30 @@ def statistical(rows):
     }
 
 
-def enrich(db, model, low):
-    high = db.execute(
-        "SELECT greatest(%s,least(%s+6000,max(n))) FROM events", (low, low)
+def resume_position(db):
+    # A checkpoint from an older worker can be ahead of every stored event
+    # after retention emptied the table. Reprocess only retained versions.
+    saved, first, last = db.execute("""SELECT
+        (SELECT (detail->>'through')::bigint FROM pipeline WHERE service='analytics'),
+        min(n), max(n) FROM events""").fetchone()
+    if first is None:
+        return 0
+    if saved is None or saved > last or saved < first - 1:
+        return first - 1
+    return saved
+
+
+def batch_end(db, low):
+    # Advance only to an observed bigint ID, even across gaps in the sequence.
+    return db.execute(
+        """SELECT coalesce(max(n), %s::bigint) FROM
+           (SELECT n FROM events WHERE n > %s ORDER BY n LIMIT 6000) batch""",
+        (low, low),
     ).fetchone()[0]
+
+
+def enrich(db, model, low):
+    high = batch_end(db, low)
     rows = db.execute(
         """SELECT r.version,r.body,r.lang,e.id FROM records r
         JOIN events e ON e.n=r.version WHERE version>%s AND version<=%s
@@ -82,13 +102,7 @@ def run():
     migrate()
     model = Sentiment()
     with connect() as db:
-        pos = db.execute("""SELECT (detail->>'through')::bigint FROM pipeline
-                             WHERE service='analytics'""").fetchone()
-        low = (
-            pos[0]
-            if pos
-            else db.execute("SELECT coalesce(min(n)-1,0) FROM events").fetchone()[0]
-        )
+        low = resume_position(db)
         last = 0
         while True:
             if time.monotonic() - last > 5:

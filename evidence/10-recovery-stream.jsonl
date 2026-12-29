@@ -1,0 +1,8 @@
+{"at":"2026-12-27T15:56:00.301619+00:00","action":"connected","host":"jetstream.us-east.bsky.network","resume":30053722986,"protocol":"xrpc.v1.json"}
+{"at":"2026-12-27T15:56:00.555072+00:00","action":"coverage_gap","host":"jetstream.us-east.bsky.network","cursor":30053722986,"reason":"OutsideRetention","action_taken":"start new live window","replay_time":"2026-12-26T17:22:38.943663Z","hours":2}
+{"at":"2026-12-27T15:56:17.775776+00:00","action":"connected","host":"jetstream.us-east.bsky.network","resume":null,"protocol":"xrpc.v1.json"}
+{"at":"2026-12-27T15:56:18.053284+00:00","action":"published","topic":"bsky.commits.v1","total":12,"seq":30099143710}
+{"at":"2026-12-27T15:56:28.166657+00:00","action":"published","topic":"bsky.commits.v1","total":3214,"seq":30099147286}
+{"at":"2026-12-27T15:56:38.210957+00:00","action":"published","topic":"bsky.commits.v1","total":6542,"seq":30099150982}
+{"at":"2026-12-27T15:56:48.311393+00:00","action":"published","topic":"bsky.commits.v1","total":9924,"seq":30099154789}
+{"at":"2026-12-27T15:57:02.022365+00:00","action":"connected","host":"jetstream.us-east.bsky.network","resume":30099157512,"protocol":"xrpc.v1.json"}

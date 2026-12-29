@@ -101,7 +101,27 @@ def parse(frame, key):
     }
 
 
-async def collect(ack, name="live", interrupt_at=None, max_failures=None):
+def archive_gap(checkpoint, cursor, reason, **details):
+    gap = checkpoint.with_suffix(f".gap-{time.time_ns()}")
+    checkpoint.replace(gap)
+    log(
+        "coverage_gap",
+        host=HOST,
+        cursor=cursor,
+        reason=reason,
+        action_taken="start new live window",
+        **details,
+    )
+
+
+def expired_replay(batch, retention_hours):
+    tip = max(datetime.fromisoformat(e["ts"]) for e in batch)
+    return (datetime.now(UTC) - tip).total_seconds() > retention_hours * 3600
+
+
+async def collect(
+    ack, name="live", interrupt_at=None, max_failures=None, retention_hours=None
+):
     """ack(events) returns True to stop. Failure propagates without checkpointing."""
     key = secret()
     checkpoint = STATE / f"{name}-{SOURCE}.cursor"
@@ -117,6 +137,7 @@ async def collect(ack, name="live", interrupt_at=None, max_failures=None):
                 url, subprotocols=["xrpc.v1.json"], open_timeout=12, close_timeout=3
             ) as ws:
                 log("connected", host=HOST, resume=cursor, protocol=ws.subprotocol)
+                resumed = cursor is not None
                 while True:
                     batch = []
                     end = time.monotonic() + 0.25
@@ -150,6 +171,23 @@ async def collect(ack, name="live", interrupt_at=None, max_failures=None):
                             )
                             continue
                         batch.append(event)
+                    # A server may accept a cursor older than our entire event
+                    # store. Preserve it and disclose the gap before going live.
+                    if (
+                        resumed
+                        and retention_hours
+                        and expired_replay(batch, retention_hours)
+                    ):
+                        archive_gap(
+                            checkpoint,
+                            cursor,
+                            "OutsideRetention",
+                            replay_time=batch[-1]["ts"],
+                            hours=retention_hours,
+                        )
+                        cursor = None
+                        break
+                    resumed = False
                     done = await ack(batch)
                     cursor = batch[-1]["seq"]
                     tmp = checkpoint.with_suffix(".tmp")
@@ -177,15 +215,7 @@ async def collect(ack, name="live", interrupt_at=None, max_failures=None):
                 and b'"CursorTooOld"' in err.response.body
                 and checkpoint.exists()
             ):
-                gap = checkpoint.with_suffix(f".gap-{time.time_ns()}")
-                checkpoint.replace(gap)
-                log(
-                    "coverage_gap",
-                    host=HOST,
-                    cursor=cursor,
-                    reason="CursorTooOld",
-                    action_taken="start new live window",
-                )
+                archive_gap(checkpoint, cursor, "CursorTooOld")
                 cursor = None
                 continue
             failures += 1
