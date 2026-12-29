@@ -1,0 +1,45 @@
+overview {} 200 3.174
+stats {} 200 0.01
+history {} 200 0.002
+anomalies {} 200 0.001
+sentiment {} 200 0.001
+topics {} 200 0.001
+stats {'topic': 'iembot'} 200 0.038
+stats {'language': 'en', 'window': '5m'} 200 0.303
+stats {'window': '1h'} 200 2.844
+graph {} 200 0.321
+influence {} 200 0.003
+graph {'language': 'en'} 200 0.073
+graph {'topic': 'iembot'} 200 0.04
+health {} 200 0.008
+overview {} 200 2.185
+retained 203394 to 205927
+.Jetstream sequence 30130139258 Kafka 1 480946 PostgreSQL and API count 14363
+.Version, deletion, feature and activity consistency checks passed
+.Added 477 removed 477
+{'nodes': 9223, 'edges': 6611, 'observations': 8000, 'capped': True, 'limit': 8000, 'communities': 2730}
+Top PageRank 0.0016393090383868807 fixed input reproducible
+...Live modularity singleton and optimized -1.2218750000000024e-05 0.9906868906249975
+.DistilBERT inference 7 positive, 9 negative, repeated labels matching 16
+.1m ready 14427 events 6362 accounts {'negative': 128, 'positive': 65} terms 16 comparison ready
+5m ready 123105 events 18877 accounts {'negative': 574, 'positive': 316} terms 16 comparison ready
+1h insufficient history 209375 events 32909 accounts {'negative': 1327, 'positive': 866} terms 16 comparison insufficient history
+Activity baseline {'status': 'normal', 'z': -0.488, 'median': 1174.0, 'count': 1153, 'at': datetime.datetime(2026, 12, 28, 6, 47, 25, tzinfo=datetime.timezone.utc)}
+Updated counts 14466 14431
+.Scored windows 3 10 2026-12-28 06:46:40+00:00 2026-12-28 06:47:25+00:00 1
+....{"at":"2026-12-28T06:47:47.167332+00:00","action":"rejected","count":1}
+.Replay verified 250 events, new rows on first pass 0
+follow create 14658 2026-12-28 06:36:46.949454+00:00 2026-12-28 06:47:47.744654+00:00
+follow delete 1478 2026-12-28 06:36:47.225980+00:00 2026-12-28 06:47:46.424783+00:00
+like create 106042 2026-12-28 06:36:46.949334+00:00 2026-12-28 06:47:47.744658+00:00
+like delete 2372 2026-12-28 06:36:47.022868+00:00 2026-12-28 06:47:47.744629+00:00
+post create 62851 2026-12-28 06:36:46.949356+00:00 2026-12-28 06:47:47.775453+00:00
+post delete 1042 2026-12-28 06:36:47.323397+00:00 2026-12-28 06:47:47.623786+00:00
+post update 80 2026-12-28 06:36:48.664526+00:00 2026-12-28 06:47:47.744634+00:00
+reply create 6888 2026-12-28 06:36:46.949461+00:00 2026-12-28 06:47:47.744547+00:00
+reply update 72 2026-12-28 06:36:50.722632+00:00 2026-12-28 06:47:46.246421+00:00
+repost create 14629 2026-12-28 06:36:46.949344+00:00 2026-12-28 06:47:47.623791+00:00
+repost delete 605 2026-12-28 06:36:47.323350+00:00 2026-12-28 06:47:46.867289+00:00
+Trace jetstream.us-east.bsky.network 30130143712 bsky.commits.v1 1 482388 2026-12-28 06:47:47.744658+00:00
+.
+15 passed in 33.85s

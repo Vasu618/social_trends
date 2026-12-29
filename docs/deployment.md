@@ -1,6 +1,10 @@
 # Deployment on existing free resources
 
-Use the local Compose instructions in the README for development. This runbook covers the separate public environment. A working local deployment does not establish public availability.
+Use the [local Compose instructions](../README.md#run-the-stack) for development. This runbook covers the separate public environment.
+
+## Phase 10 status
+
+The latest check confirmed access to a Vercel Hobby workspace. No existing Oracle Always Free VM was available to host the collector, Kafka, database, analytics, MLflow and API. Without the backend, there is no production API origin to configure in Vercel. Neither service was deployed. Public availability and continuous end-to-end delivery on the hosted stack remain unverified.
 
 ## Backend
 

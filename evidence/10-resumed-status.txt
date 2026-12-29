@@ -1,0 +1,10 @@
+Observed 2026-12-28 06:47:48.213766+00:00
+Health live {'jetstream': True, 'kafka': True, 'postgres': True, 'processor': True, 'analytics': True, 'model': True}
+Latest window 2026-12-28T06:46:48.774126+00:00 2026-12-28T06:47:48.774126+00:00 14386 retained 210947 author count 6345 by type {'follow': 1714, 'like': 9685, 'post': 1055, 'reply': 595, 'repost': 1337}
+Sentiment {'negative': 139, 'positive': 69}
+Model {'at': '2026-12-28T06:47:30+00:00', 'score': 0.39050543, 'cutoff': 0.5670147, 'version': 3, 'alert': False}
+Activity (464, datetime.datetime(2026, 12, 26, 17, 0, 20, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 12, 28, 6, 47, 30, tzinfo=datetime.timezone.utc))
+analytics 2026-12-28 06:47:48.222040+00:00 {'texts': 28, 'scores': 7, 'through': 1450728}
+model 2026-12-28 06:47:47.369842+00:00 {'status': 'scoring', 'through': '2026-12-28 06:47:30+00:00', 'version': 3}
+processor 2026-12-28 06:47:48.366864+00:00 {'inserted': 80, 'rejected': 0}
+PostgreSQL and API window totals match

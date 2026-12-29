@@ -2,7 +2,7 @@
 
 A live Bluesky dashboard for the public activity observed by one Jetstream collector. The application builds a weighted interaction graph, ranks accounts, finds emerging terms, classifies a sample of English posts and detects unusual changes in activity. The time range and filters apply to a bounded observation window. This is not a census of Bluesky.
 
-**Verification scope** — Local ingestion, processing, analytics, training, APIs, browser checks and Docker Compose are covered in [the evidence directory](evidence/). A public deployment requires verified access to existing Oracle and Vercel resources. The local URLs below are private to the machine running the stack.
+**Deployment status** — The platform runs locally with live Bluesky events. [Verification records](evidence/) cover ingestion, processing, analytics, training, APIs, the browser and Docker Compose. Phase 10 remains open because there is no existing Oracle Always Free VM for the backend. The Vercel Hobby workspace was verified, and no public frontend was deployed. See the [deployment instructions](docs/deployment.md) for the remaining checks. The URLs below are local to the machine running the stack.
 
 ## Run the stack
 
